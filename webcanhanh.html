@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang cá nhân - Trần Hồ Đăng Chiêu</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0a192f, #112240);
+      color: #ccd6f6;
+      text-align: center;
+    }
+
+    /* Thanh menu trên cùng */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      background-color: rgba(10, 25, 47, 0.95);
+      padding: 15px 0;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    nav a {
+      color: #64ffda;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #90e0ef;
+    }
+
+    header {
+      margin-top: 130px;
+      padding: 40px 20px;
+    }
+
+    .profile-pic {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 3px solid #64ffda;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #64b5f6;
+      margin-bottom: 10px;
+    }
+
+    .typing {
+      color: #64ffda;
+      font-size: 1.2rem;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #64ffda;
+      width: 18ch;
+      animation: typing 4s steps(18) infinite alternate, blink 0.7s infinite;
+      margin: 10px auto;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 18ch; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    /* Giới thiệu */
+    .about {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      margin: 60px auto;
+      max-width: 1000px;
+      text-align: left;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .info, .web-info {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 25px;
+      flex: 1;
+      min-width: 300px;
+      box-shadow: 0 0 10px rgba(100, 255, 218, 0.2);
+    }
+
+    .info h2, .web-info h2 {
+      color: #64b5f6;
+      margin-bottom: 15px;
+    }
+
+    .info p {
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+
+    .info a {
+      color: #64ffda;
+      text-decoration: none;
+    }
+
+    .web-info p {
+      line-height: 1.6;
+    }
+
+    /* Sở thích */
+    .hobby {
+      margin: 60px auto;
+      max-width: 1000px;
+    }
+
+    .hobby h2 {
+      color: #64b5f6;
+      margin-bottom: 20px;
+    }
+
+    .hobby-section {
+      margin-bottom: 40px;
+    }
+
+    .hobby-images {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hobby-images img {
+      width: 200px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(100, 255, 218, 0.2);
+      transition: transform 0.3s;
+    }
+
+    .hobby-images img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Bài tập */
+    .projects {
+      margin: 60px auto;
+      max-width: 900px;
+      text-align: left;
+    }
+
+    .projects h2 {
+      color: #64b5f6;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .project-item {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .project-item a {
+      color: #64ffda;
+      text-decoration: none;
+    }
+
+    .project-item a:hover {
+      text-decoration: underline;
+    }
+
+    /* Liên hệ */
+    .contact {
+      margin: 60px auto;
+      text-align: center;
+      max-width: 600px;
+    }
+
+    .contact h2 {
+      color: #64b5f6;
+      margin-bottom: 15px;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+    }
+
+    form button {
+      background: #64ffda;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    form button:hover {
+      background: #90e0ef;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Menu -->
+  <nav>
+    <a href="#about">Giới thiệu</a>
+    <a href="#hobby">Sở thích</a>
+    <a href="#projects">Bài tập</a>
+    <a href="#contact">Liên hệ</a>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <img src="anhproject/profile.jpg" alt="Profile" class="profile-pic">
+    <h1>Trần Hồ Đăng Chiêu</h1>
+    <div class="typing">Chiến sĩ an ninh mạng</div>
+    <p>Thân thiện, hoạt bát, năng động, yêu công nghệ và thể thao.</p>
+  </header>
+
+  <!-- Giới thiệu -->
+  <section id="about" class="about">
+    <div class="info">
+      <h2>Giới thiệu bản thân</h2>
+      <p><strong>Họ tên:</strong> Trần Hồ Đăng Chiêu</p>
+      <p><strong>Ngành:</strong> Sinh viên An toàn thông tin</p>
+      <p><strong>Địa chỉ:</strong> Thủ Đức, TP.HCM</p>
+      <p><strong>Email:</strong> <a href="mailto:dangchieu2005@gmail.com">dangchieu2005@gmail.com</a></p>
+      <p><strong>Github:</strong> <a href="https://github.com/DangChieu12" target="_blank">DangChieu12</a></p>
+      <p><strong>Facebook:</strong> <a href="https://www.facebook.com/ueihc1320" target="_blank">ueihc1320</a></p>
+      <p><strong>SĐT:</strong> 0376 813 273</p>
+    </div>
+
+    <div class="web-info">
+      <h2>Về trang web này</h2>
+      <p>Đây là dự án cá nhân của mình để rèn luyện kỹ năng lập trình web và bảo mật thông tin. Trang web gồm các phần giới thiệu, sở thích, bài tập và liên hệ qua MailJS.</p>
+      <p>Giao diện tối (Dark Mode) lấy cảm hứng từ phong cách xanh dương chủ đạo, thể hiện sự hiện đại và chuyên nghiệp.</p>
+    </div>
+  </section>
+
+  <!-- Sở thích -->
+  <section id="hobby" class="hobby">
+    <h2>Sở thích</h2>
+
+    <div class="hobby-section">
+      <h3>🏐 Bóng chuyền</h3>
+      <div class="hobby-images">
+        <img src="anhproject/profilebongchuyen.jpg" alt="Bóng chuyền">
+        <img src="anhproject/bongchuyen1.jpg" alt="Bóng chuyền 1">
+        <img src="anhproject/bongchuyen3.jpg" alt="Bóng chuyền 2">
+      </div>
+    </div>
+
+    <div class="hobby-section">
+      <h3>🏸 Cầu lông</h3>
+      <div class="hobby-images">
+        <img src="anhproject/profilecaulong.png" alt="Cầu lông">
+        <img src="anhproject/caulong1.jpg" alt="Cầu lông 1">
+        <img src="anhproject/caulong2.jpg" alt="Cầu lông 2">
+      </div>
+    </div>
+  </section>
+
+  <!-- Bài tập -->
+  <section id="projects" class="projects">
+    <h2>Bài tập</h2>
+
+    <div class="project-item"><strong>Bài 1:</strong> <a href="https://dangchieu.odoo.com/" target="_blank">Xem tại đây</a></div>
+    <div class="project-item"><strong>Bài 2:</strong> <a href="https://github.com/DangChieu12/consle.git" target="_blank">GitHub Repo</a></div>
+    <div class="project-item"><strong>Bài 3:</strong> <a href="https://web2-htr7.onrender.com/" target="_blank">Web 3</a></div>
+    <div class="project-item"><strong>Bài 4:</strong> <a href="https://bt4-o8gk.onrender.com/" target="_blank">Web 4</a></div>
+    <div class="project-item"><strong>Bài 5:</strong> <a href="https://btap6-1.onrender.com" target="_blank">6-1</a> | <a href="https://btap6-2.onrender.com" target="_blank">6-2</a></div>
+    <div class="project-item"><strong>Bài 6:</strong> <a href="https://bai8-fjwq.onrender.com" target="_blank">8</a> | <a href="https://bai9-1-ds9n.onrender.com" target="_blank">9-1</a> | <a href="https://bai9-2-s4za.onrender.com" target="_blank">9-2</a></div>
+    <div class="project-item"><strong>Bài 7:</strong> <a href="https://btapweb71.onrender.com" target="_blank">7-1</a> | <a href="https://btapweb72.onrender.com" target="_blank">7-2</a></div>
+    <div class="project-item"><strong>Bài 8:</strong> <a href="https://bt12-1-1fkx.onrender.com" target="_blank">12-1</a> | <a href="https://bt12-2-jz4x.onrender.com" target="_blank">12-2</a></div>
+    <div class="project-item"><strong>Bài 9:</strong> <a href="https://cuoi1.onrender.com" target="_blank">Cuối 1</a> | <a href="https://cuoi2.onrender.com" target="_blank">Cuối 2</a></div>
+  </section>
+
+  <!-- Liên hệ -->
+  <section id="contact" class="contact">
+    <h2>Liên hệ</h2>
+    <form id="contact-form">
+      <input type="text" name="name" placeholder="Họ tên" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <textarea name="message" placeholder="Nội dung" rows="5" required></textarea>
+      <button type="submit">Gửi</button>
+    </form>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script>
+    emailjs.init("service_ID_của_bạn"); // thay bằng service ID của bạn
+
+    document.getElementById("contact-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      emailjs.sendForm("service_ID_của_bạn", "template_ID_của_bạn", this)
+        .then(() => alert("Gửi thành công!"))
+        .catch(() => alert("Gửi thất bại, vui lòng thử lại."));
+    });
+  </script>
+</body>
+</html>
